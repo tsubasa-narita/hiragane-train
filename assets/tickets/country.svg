@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="title">
+  <title id="title">田園のごほうび切符</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8dc"/><stop offset="1" stop-color="#e7efad"/></linearGradient><mask id="ticket"><rect x="8" y="8" width="344" height="164" rx="22" fill="#fff"/><circle cx="8" cy="90" r="14"/><circle cx="352" cy="90" r="14"/></mask></defs>
+  <g mask="url(#ticket)"><rect x="8" y="8" width="344" height="164" fill="url(#bg)"/><path d="M8 130c40-25 77-25 112 0s72 25 108 0 72-24 124 0v42H8z" fill="#b9d85c" opacity=".55"/></g>
+  <rect x="11" y="11" width="338" height="158" rx="19" fill="none" stroke="#6c9b3b" stroke-width="6" mask="url(#ticket)"/><path d="M275 20v140" stroke="#6c9b3b" stroke-width="4" stroke-dasharray="8 8" opacity=".65"/>
+  <path d="M62 137h151V84H62z" fill="#fff8df" stroke="#9a6b3c" stroke-width="7"/><path d="m48 85 89-53 91 53z" fill="#e79b58" stroke="#9a6b3c" stroke-width="7" stroke-linejoin="round"/><path d="M93 137v-30h25v30m38-29h25" stroke="#9a6b3c" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="311" cy="64" r="18" fill="#fffef5" stroke="#6c9b3b" stroke-width="7"/><path d="m300 120 11-9 11 9" fill="none" stroke="#6c9b3b" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">山とトンネルの駅スタンプ</title>
+  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef5"/><stop offset="1" stop-color="#edfae8"/></linearGradient></defs>
+  <circle cx="128" cy="128" r="116" fill="url(#paper)" stroke="#4b9b58" stroke-width="10"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#8acb76" stroke-width="4" stroke-dasharray="7 8"/>
+  <path d="M38 154 89 75l33 42 25-34 72 71" fill="#8fd06d" stroke="#397d49" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M65 157h126v43H65z" fill="#d8c4a0" stroke="#397d49" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M91 200v-25c0-26 16-42 37-42s37 16 37 42v25" fill="#31534b" stroke="#397d49" stroke-width="8"/>
+  <path d="M50 211h156" stroke="#f4a261" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">雪景色の駅スタンプ</title>
+  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffefe"/><stop offset="1" stop-color="#edf1ff"/></linearGradient></defs>
+  <circle cx="128" cy="128" r="116" fill="url(#paper)" stroke="#678bc7" stroke-width="10"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#9fb8e8" stroke-width="4" stroke-dasharray="7 8"/>
+  <path d="M128 43v116M78 72l100 58M78 130l100-58" fill="none" stroke="#77b9df" stroke-width="9" stroke-linecap="round"/>
+  <path d="m128 43-12 15m12-15 12 15m38 14-19 2m19-2-8 17m8 41-19-2m19 2-8-17m-42 46-12-15m12 15 12-15m-62-14 19-2m-19 2 8-17m-8-41 19 2m-19-2 8 17" fill="none" stroke="#77b9df" stroke-width="7" stroke-linecap="round"/>
+  <path d="M43 190c25-18 50-18 75 0s51 18 95-1" fill="none" stroke="#678bc7" stroke-width="11" stroke-linecap="round"/>
+</svg>

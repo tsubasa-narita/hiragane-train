@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="title">
+  <title id="title">雪景色のごほうび切符</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#dce7ff"/></linearGradient><mask id="ticket"><rect x="8" y="8" width="344" height="164" rx="22" fill="#fff"/><circle cx="8" cy="90" r="14"/><circle cx="352" cy="90" r="14"/></mask></defs>
+  <rect x="8" y="8" width="344" height="164" fill="url(#bg)" mask="url(#ticket)"/><rect x="11" y="11" width="338" height="158" rx="19" fill="none" stroke="#678bc7" stroke-width="6" mask="url(#ticket)"/><path d="M275 20v140" stroke="#678bc7" stroke-width="4" stroke-dasharray="8 8" opacity=".65"/>
+  <g fill="none" stroke="#77b9df" stroke-width="8" stroke-linecap="round"><path d="M138 36v108M92 63l92 54M92 117l92-54"/><path d="m138 36-11 14m11-14 11 14m35 13-17 2m17-2-7 16m7 38-17-2m17 2-7-16m-39 43-11-14m11 14 11-14m-57-13 17-2m-17 2 7-16m-7-38 17 2m-17-2 7 16" stroke-width="6"/></g>
+  <circle cx="311" cy="64" r="18" fill="#fff" stroke="#77b9df" stroke-width="7"/><path d="M296 120c10-7 20-7 30 0" fill="none" stroke="#77b9df" stroke-width="7" stroke-linecap="round"/>
+</svg>

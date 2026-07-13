@@ -1,4 +1,5 @@
-assets/trains/source/
-assets/trains/*.png
 node_modules/
 .DS_Store
+Thumbs.db
+assets/**/source/
+*.log

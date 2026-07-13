@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">都会と高架線の駅スタンプ</title>
+  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#edf5ff"/></linearGradient></defs>
+  <circle cx="128" cy="128" r="116" fill="url(#paper)" stroke="#5579b9" stroke-width="10"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#8faee0" stroke-width="4" stroke-dasharray="7 8"/>
+  <path d="M48 166V83h46v83m8 0V55h55v111m8 0v-65h42v65" fill="#d9e8fa" stroke="#5579b9" stroke-width="8" stroke-linejoin="round"/>
+  <g fill="#ffca67"><path d="M62 99h17v14H62zM62 124h17v14H62zM116 73h13v14h-13zM137 73h13v14h-13zM116 98h13v14h-13zM137 98h13v14h-13zM178 117h16v14h-16z"/></g>
+  <path d="M37 169h182v24H37z" fill="#fffdf8" stroke="#3f638f" stroke-width="8"/>
+  <path d="M61 193v19m134-19v19" stroke="#3f638f" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,597 @@
+﻿{
+    "generatedAt":  "2026-07-13T13:27:18.8877436Z",
+    "requestedVoice":  "Microsoft Haruka Desktop - Japanese",
+    "selectedVoice":  "Microsoft Haruka Desktop - Japanese",
+    "availableVoices":  [
+                            "Microsoft Haruka Desktop - Japanese",
+                            "Microsoft Zira Desktop - English (United States)",
+                            "Microsoft David Desktop - English (United States)"
+                        ],
+    "rate":  -1,
+    "clipCount":  83,
+    "validCount":  83,
+    "totalBytes":  5150550,
+    "clips":  [
+                  {
+                      "kind":  "kana",
+                      "key":  "a",
+                      "file":  "kana/a.wav",
+                      "valid":  true,
+                      "bytes":  49134
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "i",
+                      "file":  "kana/i.wav",
+                      "valid":  true,
+                      "bytes":  49200
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "u",
+                      "file":  "kana/u.wav",
+                      "valid":  true,
+                      "bytes":  50280
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "e",
+                      "file":  "kana/e.wav",
+                      "valid":  true,
+                      "bytes":  49560
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "o",
+                      "file":  "kana/o.wav",
+                      "valid":  true,
+                      "bytes":  48756
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ka",
+                      "file":  "kana/ka.wav",
+                      "valid":  true,
+                      "bytes":  49214
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ki",
+                      "file":  "kana/ki.wav",
+                      "valid":  true,
+                      "bytes":  53570
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ku",
+                      "file":  "kana/ku.wav",
+                      "valid":  true,
+                      "bytes":  52986
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ke",
+                      "file":  "kana/ke.wav",
+                      "valid":  true,
+                      "bytes":  50050
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ko",
+                      "file":  "kana/ko.wav",
+                      "valid":  true,
+                      "bytes":  49400
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "sa",
+                      "file":  "kana/sa.wav",
+                      "valid":  true,
+                      "bytes":  51710
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "shi",
+                      "file":  "kana/shi.wav",
+                      "valid":  true,
+                      "bytes":  55394
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "su",
+                      "file":  "kana/su.wav",
+                      "valid":  true,
+                      "bytes":  55032
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "se",
+                      "file":  "kana/se.wav",
+                      "valid":  true,
+                      "bytes":  52954
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "so",
+                      "file":  "kana/so.wav",
+                      "valid":  true,
+                      "bytes":  51288
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ta",
+                      "file":  "kana/ta.wav",
+                      "valid":  true,
+                      "bytes":  49134
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "chi",
+                      "file":  "kana/chi.wav",
+                      "valid":  true,
+                      "bytes":  53428
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "tsu",
+                      "file":  "kana/tsu.wav",
+                      "valid":  true,
+                      "bytes":  55424
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "te",
+                      "file":  "kana/te.wav",
+                      "valid":  true,
+                      "bytes":  50144
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "to",
+                      "file":  "kana/to.wav",
+                      "valid":  true,
+                      "bytes":  48712
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "na",
+                      "file":  "kana/na.wav",
+                      "valid":  true,
+                      "bytes":  48142
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ni",
+                      "file":  "kana/ni.wav",
+                      "valid":  true,
+                      "bytes":  51462
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "nu",
+                      "file":  "kana/nu.wav",
+                      "valid":  true,
+                      "bytes":  51416
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ne",
+                      "file":  "kana/ne.wav",
+                      "valid":  true,
+                      "bytes":  49386
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "no",
+                      "file":  "kana/no.wav",
+                      "valid":  true,
+                      "bytes":  48094
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ha",
+                      "file":  "kana/ha.wav",
+                      "valid":  true,
+                      "bytes":  49432
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "hi",
+                      "file":  "kana/hi.wav",
+                      "valid":  true,
+                      "bytes":  52640
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "fu",
+                      "file":  "kana/fu.wav",
+                      "valid":  true,
+                      "bytes":  52452
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "he",
+                      "file":  "kana/he.wav",
+                      "valid":  true,
+                      "bytes":  50990
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ho",
+                      "file":  "kana/ho.wav",
+                      "valid":  true,
+                      "bytes":  49746
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ma",
+                      "file":  "kana/ma.wav",
+                      "valid":  true,
+                      "bytes":  48992
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "mi",
+                      "file":  "kana/mi.wav",
+                      "valid":  true,
+                      "bytes":  51682
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "mu",
+                      "file":  "kana/mu.wav",
+                      "valid":  true,
+                      "bytes":  52198
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "me",
+                      "file":  "kana/me.wav",
+                      "valid":  true,
+                      "bytes":  50328
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "mo",
+                      "file":  "kana/mo.wav",
+                      "valid":  true,
+                      "bytes":  49132
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ya",
+                      "file":  "kana/ya.wav",
+                      "valid":  true,
+                      "bytes":  48900
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "yu",
+                      "file":  "kana/yu.wav",
+                      "valid":  true,
+                      "bytes":  49294
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "yo",
+                      "file":  "kana/yo.wav",
+                      "valid":  true,
+                      "bytes":  48726
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ra",
+                      "file":  "kana/ra.wav",
+                      "valid":  true,
+                      "bytes":  48850
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ri",
+                      "file":  "kana/ri.wav",
+                      "valid":  true,
+                      "bytes":  50188
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ru",
+                      "file":  "kana/ru.wav",
+                      "valid":  true,
+                      "bytes":  51036
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "re",
+                      "file":  "kana/re.wav",
+                      "valid":  true,
+                      "bytes":  50188
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ro",
+                      "file":  "kana/ro.wav",
+                      "valid":  true,
+                      "bytes":  48944
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "wa",
+                      "file":  "kana/wa.wav",
+                      "valid":  true,
+                      "bytes":  49354
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "wo",
+                      "file":  "kana/wo.wav",
+                      "valid":  true,
+                      "bytes":  48756
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "n",
+                      "file":  "kana/n.wav",
+                      "valid":  true,
+                      "bytes":  46160
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ga",
+                      "file":  "kana/ga.wav",
+                      "valid":  true,
+                      "bytes":  48992
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "gi",
+                      "file":  "kana/gi.wav",
+                      "valid":  true,
+                      "bytes":  53524
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "gu",
+                      "file":  "kana/gu.wav",
+                      "valid":  true,
+                      "bytes":  52440
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ge",
+                      "file":  "kana/ge.wav",
+                      "valid":  true,
+                      "bytes":  50048
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "go",
+                      "file":  "kana/go.wav",
+                      "valid":  true,
+                      "bytes":  49400
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "za",
+                      "file":  "kana/za.wav",
+                      "valid":  true,
+                      "bytes":  50200
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ji",
+                      "file":  "kana/ji.wav",
+                      "valid":  true,
+                      "bytes":  52860
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "zu",
+                      "file":  "kana/zu.wav",
+                      "valid":  true,
+                      "bytes":  53252
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ze",
+                      "file":  "kana/ze.wav",
+                      "valid":  true,
+                      "bytes":  50928
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "zo",
+                      "file":  "kana/zo.wav",
+                      "valid":  true,
+                      "bytes":  50200
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "da",
+                      "file":  "kana/da.wav",
+                      "valid":  true,
+                      "bytes":  48692
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "dji",
+                      "file":  "kana/dji.wav",
+                      "valid":  true,
+                      "bytes":  52860
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "dzu",
+                      "file":  "kana/dzu.wav",
+                      "valid":  true,
+                      "bytes":  53252
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "de",
+                      "file":  "kana/de.wav",
+                      "valid":  true,
+                      "bytes":  49608
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "do",
+                      "file":  "kana/do.wav",
+                      "valid":  true,
+                      "bytes":  48316
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "ba",
+                      "file":  "kana/ba.wav",
+                      "valid":  true,
+                      "bytes":  48850
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "bi",
+                      "file":  "kana/bi.wav",
+                      "valid":  true,
+                      "bytes":  51918
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "bu",
+                      "file":  "kana/bu.wav",
+                      "valid":  true,
+                      "bytes":  51824
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "be",
+                      "file":  "kana/be.wav",
+                      "valid":  true,
+                      "bytes":  50142
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "bo",
+                      "file":  "kana/bo.wav",
+                      "valid":  true,
+                      "bytes":  49178
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "pa",
+                      "file":  "kana/pa.wav",
+                      "valid":  true,
+                      "bytes":  49398
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "pi",
+                      "file":  "kana/pi.wav",
+                      "valid":  true,
+                      "bytes":  51872
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "pu",
+                      "file":  "kana/pu.wav",
+                      "valid":  true,
+                      "bytes":  52280
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "pe",
+                      "file":  "kana/pe.wav",
+                      "valid":  true,
+                      "bytes":  50408
+                  },
+                  {
+                      "kind":  "kana",
+                      "key":  "po",
+                      "file":  "kana/po.wav",
+                      "valid":  true,
+                      "bytes":  49666
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "choose",
+                      "file":  "prompts/choose.wav",
+                      "valid":  true,
+                      "bytes":  150348
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "choose-again",
+                      "file":  "prompts/choose-again.wav",
+                      "valid":  true,
+                      "bytes":  129142
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "correct",
+                      "file":  "prompts/correct.wav",
+                      "valid":  true,
+                      "bytes":  70224
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "great",
+                      "file":  "prompts/great.wav",
+                      "valid":  true,
+                      "bytes":  112648
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "almost",
+                      "file":  "prompts/almost.wav",
+                      "valid":  true,
+                      "bytes":  148536
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "departure",
+                      "file":  "prompts/departure.wav",
+                      "valid":  true,
+                      "bytes":  93344
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "arrival",
+                      "file":  "prompts/arrival.wav",
+                      "valid":  true,
+                      "bytes":  89842
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "trace",
+                      "file":  "prompts/trace.wav",
+                      "valid":  true,
+                      "bytes":  142110
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "word-initial",
+                      "file":  "prompts/word-initial.wav",
+                      "valid":  true,
+                      "bytes":  182222
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "ticket",
+                      "file":  "prompts/ticket.wav",
+                      "valid":  true,
+                      "bytes":  132376
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "carriage",
+                      "file":  "prompts/carriage.wav",
+                      "valid":  true,
+                      "bytes":  166308
+                  },
+                  {
+                      "kind":  "prompt",
+                      "key":  "platform",
+                      "file":  "prompts/platform.wav",
+                      "valid":  true,
+                      "bytes":  141484
+                  }
+              ]
+}

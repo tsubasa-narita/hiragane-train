@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="title">
+  <title id="title">山のごほうび切符</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#effbe8"/><stop offset="1" stop-color="#cfe9bc"/></linearGradient><mask id="ticket"><rect x="8" y="8" width="344" height="164" rx="22" fill="#fff"/><circle cx="8" cy="90" r="14"/><circle cx="352" cy="90" r="14"/></mask></defs>
+  <rect x="8" y="8" width="344" height="164" fill="url(#bg)" mask="url(#ticket)"/><rect x="11" y="11" width="338" height="158" rx="19" fill="none" stroke="#4b9b58" stroke-width="6" mask="url(#ticket)"/>
+  <path d="M275 20v140" stroke="#4b9b58" stroke-width="4" stroke-dasharray="8 8" opacity=".65"/>
+  <path d="m39 122 60-72 39 44 30-31 70 59" fill="#8fd06d" stroke="#397d49" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M75 132h129v25H75z" fill="#d8c4a0" stroke="#397d49" stroke-width="7"/><path d="M105 157v-20c0-22 14-35 34-35s34 13 34 35v20" fill="#31534b" stroke="#397d49" stroke-width="7"/>
+  <circle cx="311" cy="64" r="18" fill="#fffef5" stroke="#f4a261" stroke-width="7"/><path d="M294 120h34" stroke="#f4a261" stroke-width="7" stroke-linecap="round"/>
+</svg>

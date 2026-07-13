@@ -1,20 +1,28 @@
 {
   "name": "ひらがなでんしゃ",
   "short_name": "ひらがなでんしゃ",
-  "description": "でんしゃといっしょに、ひらがなをたのしくおぼえよう",
+  "description": "でんしゃといっしょに、71もじのひらがなをたのしくおぼえよう",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#bcecff",
-  "theme_color": "#45bfe8",
+  "background_color": "#e9f7fb",
+  "theme_color": "#33a9d4",
+  "categories": ["education", "kids", "games"],
+  "shortcuts": [{"name":"ろせんず","short_name":"ろせんず","url":"./#home","icons":[{"src":"./assets/icon-192.png","sizes":"192x192","type":"image/png"}]}],
   "icons": [
     {
-      "src": "./assets/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

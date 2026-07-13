@@ -1,10 +1,12 @@
 {
   "name": "hiragana-train",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "type": "module",
   "private": true,
-  "description": "3歳から楽しめる、電車のひらがな学習PWA",
+  "description": "3歳から楽しめる、71文字・12路線のひらがな学習PWA",
   "scripts": {
-    "check": "node --check app.js && node --check sw.js && node tests/smoke.mjs",
+    "test": "node --test tests/unit/*.test.mjs && node tests/smoke.mjs",
+    "check": "node --check app.js && node --check src/app.js && node --check sw.js && npm test",
     "serve": "npx serve ."
   }
 }

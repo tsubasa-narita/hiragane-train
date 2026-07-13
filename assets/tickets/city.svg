@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="title">
+  <title id="title">都会のごほうび切符</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1f7ff"/><stop offset="1" stop-color="#ccdffa"/></linearGradient><mask id="ticket"><rect x="8" y="8" width="344" height="164" rx="22" fill="#fff"/><circle cx="8" cy="90" r="14"/><circle cx="352" cy="90" r="14"/></mask></defs>
+  <rect x="8" y="8" width="344" height="164" fill="url(#bg)" mask="url(#ticket)"/><rect x="11" y="11" width="338" height="158" rx="19" fill="none" stroke="#5579b9" stroke-width="6" mask="url(#ticket)"/><path d="M275 20v140" stroke="#5579b9" stroke-width="4" stroke-dasharray="8 8" opacity=".65"/>
+  <path d="M43 126V63h51v63m10 0V40h60v86m10 0V77h55v49" fill="#eaf2ff" stroke="#5579b9" stroke-width="7" stroke-linejoin="round"/><g fill="#ffca67"><path d="M57 78h18v14H57zM57 101h18v14H57zM119 57h13v14h-13zM142 57h13v14h-13zM119 82h13v14h-13zM142 82h13v14h-13zM190 91h19v14h-19z"/></g><path d="M35 129h207v24H35z" fill="#fff" stroke="#3f638f" stroke-width="7"/>
+  <circle cx="311" cy="64" r="18" fill="#fff" stroke="#5579b9" stroke-width="7"/><path d="M296 120h30" stroke="#5579b9" stroke-width="7" stroke-linecap="round"/>
+</svg>
