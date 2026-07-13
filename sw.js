@@ -1,4 +1,5 @@
 const VERSION = "v2.0.0";
+const LEGACY_CACHE = "hiragana-train-v1";
 const CORE_CACHE = `hiragana-train-core-${VERSION}`;
 const MEDIA_CACHE = `hiragana-train-media-${VERSION}`;
 const CORE = [
@@ -29,8 +30,20 @@ const MEDIA = [
   "./assets/audio/kana/ba.wav", "./assets/audio/kana/bi.wav", "./assets/audio/kana/bu.wav", "./assets/audio/kana/be.wav", "./assets/audio/kana/bo.wav",
   "./assets/audio/kana/pa.wav", "./assets/audio/kana/pi.wav", "./assets/audio/kana/pu.wav", "./assets/audio/kana/pe.wav", "./assets/audio/kana/po.wav"
 ];
-self.addEventListener("install", event => event.waitUntil(Promise.all([caches.open(CORE_CACHE).then(c=>c.addAll(CORE)), caches.open(MEDIA_CACHE).then(c=>c.addAll(MEDIA))])));
-self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>!key.endsWith(VERSION)).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener("install", event => event.waitUntil((async()=>{
+  await Promise.all([caches.open(CORE_CACHE).then(c=>c.addAll(CORE)), caches.open(MEDIA_CACHE).then(c=>c.addAll(MEDIA))]);
+  const keys=await caches.keys().catch(()=>[]);
+  if(keys.includes(LEGACY_CACHE))await self.skipWaiting();
+})()));
+self.addEventListener("activate", event => event.waitUntil((async()=>{
+  const keys=await caches.keys().catch(()=>[]);
+  const hadLegacy=keys.includes(LEGACY_CACHE);
+  await Promise.all(keys.filter(key=>!key.endsWith(VERSION)).map(key=>caches.delete(key).catch(()=>false)));
+  await self.clients.claim().catch(()=>undefined);
+  if(!hadLegacy)return;
+  const windows=await self.clients.matchAll({type:"window",includeUncontrolled:true}).catch(()=>[]);
+  await Promise.all(windows.map(client=>client.navigate(client.url).catch(()=>undefined)));
+})()));
 self.addEventListener("message", event=>{if(event.data?.type==="SKIP_WAITING")self.skipWaiting()});
 self.addEventListener("fetch", event=>{
   if(event.request.method!=="GET")return;

@@ -37,6 +37,12 @@ for(const path of cachedPaths){if(path==="./")continue;if(!existsSync(path))thro
 if(initialCacheBytes>8*1024*1024)throw new Error(`Initial cache exceeds 8 MB: ${initialCacheBytes}`);
 if(!packageJson.scripts.check.includes("npm test"))throw new Error("check does not include the complete unit and integration gate");
 if(!appSource.includes('addEventListener("controllerchange"')||!appSource.includes('{once:true}')||/postMessage\(\{type:"SKIP_WAITING"\}\);location\.reload/.test(appSource))throw new Error("Service Worker update reload is not controllerchange-safe");
+const installWorkerSource=worker.slice(worker.indexOf('self.addEventListener("install"'),worker.indexOf('self.addEventListener("activate"'));
+const activateWorkerSource=worker.slice(worker.indexOf('self.addEventListener("activate"'),worker.indexOf('self.addEventListener("message"'));
+if(!worker.includes('const LEGACY_CACHE = "hiragana-train-v1"')||!installWorkerSource.includes('if(keys.includes(LEGACY_CACHE))await self.skipWaiting()'))throw new Error("Legacy v1 cache does not conditionally activate the migration worker");
+if((installWorkerSource.match(/skipWaiting\(/g)||[]).length!==1)throw new Error("Service Worker install can skip waiting outside the exact legacy-cache condition");
+if(!activateWorkerSource.includes('const hadLegacy=keys.includes(LEGACY_CACHE)')||!activateWorkerSource.includes('if(!hadLegacy)return')||!activateWorkerSource.includes('matchAll({type:"window",includeUncontrolled:true})')||!activateWorkerSource.includes('client.navigate(client.url).catch'))throw new Error("Legacy activation does not limit its one-time window reload safely");
+if(!activateWorkerSource.includes('caches.delete(key).catch')||!activateWorkerSource.includes('self.clients.claim().catch')||!activateWorkerSource.includes('matchAll({type:"window",includeUncontrolled:true}).catch'))throw new Error("Legacy activation failures can break the migration");
 const startRouteSource=appSource.slice(appSource.indexOf("async function startRoute"),appSource.indexOf("async function answer"));if(startRouteSource.indexOf("unlockAudioNonBlocking(audio)")<0||startRouteSource.indexOf("unlockAudioNonBlocking(audio)")>startRouteSource.indexOf("await persistSession")||startRouteSource.includes("await audio.unlock"))throw new Error("Journey start still depends on AudioContext unlock completion");
 if(!appSource.includes('action==="replay-audio"){unlockAudioNonBlocking(audio)'))throw new Error("Replay does not unlock audio in its user gesture");
 
