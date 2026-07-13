@@ -1,0 +1,10 @@
+{
+  "name": "hiragana-train",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3歳から楽しめる、電車のひらがな学習PWA",
+  "scripts": {
+    "check": "node --check app.js && node --check sw.js && node tests/smoke.mjs",
+    "serve": "npx serve ."
+  }
+}

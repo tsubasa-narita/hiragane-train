@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#45bfe8" />
+    <meta name="description" content="でんしゃといっしょに、ひらがなをたのしくおぼえる幼児向けアプリ" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>ひらがなでんしゃ</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="sky-decor sky-decor--one" aria-hidden="true"></div>
+      <div class="sky-decor sky-decor--two" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button class="brand" id="homeButton" type="button" aria-label="はじめの画面へ">
+          <span class="brand__mark" aria-hidden="true">あ</span>
+          <span class="brand__text">ひらがな<br /><b>でんしゃ</b></span>
+        </button>
+
+        <div class="journey-dots" id="journeyDots" aria-label="えきのすすみぐあい">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="topbar__actions">
+          <button class="round-button" id="soundButton" type="button" aria-label="おとのオン・オフ">
+            <span aria-hidden="true">🔊</span>
+          </button>
+          <button class="round-button parent-button" id="parentButton" type="button" aria-label="おうちのかたのメニュー。ながくおしてください">
+            <span aria-hidden="true">⚙</span>
+            <span class="hold-ring" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="screen screen--active home-screen" id="homeScreen" aria-labelledby="homeTitle">
+          <div class="hero-copy">
+            <span class="eyebrow">でんしゃで しゅっぱつ！</span>
+            <h1 id="homeTitle"><span>ひらがな</span>を<br />みつけよう</h1>
+            <button class="speaker-button" id="welcomeSpeak" type="button" aria-label="せつめいをきく">
+              <span aria-hidden="true">▶</span> おとを きく
+            </button>
+          </div>
+
+          <div class="train-world" aria-label="えらんだでんしゃ">
+            <div class="sun" aria-hidden="true"></div>
+            <div class="cloud cloud--one" aria-hidden="true"></div>
+            <div class="cloud cloud--two" aria-hidden="true"></div>
+            <div class="city" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="train-wrap train-wrap--hero">
+              <img id="heroTrain" src="./assets/trains/hayabusa.webp" alt="E5けい はやぶさ" />
+            </div>
+            <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <section class="train-picker" aria-labelledby="trainPickerTitle">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">きょうの でんしゃ</span>
+                <h2 id="trainPickerTitle">どれに のる？</h2>
+              </div>
+              <span class="train-count">3だい</span>
+            </div>
+            <div class="train-options" id="trainOptions"></div>
+          </section>
+
+          <button class="primary-button primary-button--start" id="startButton" type="button">
+            <span class="button-icon" aria-hidden="true">🚉</span>
+            <span><small>あいうえお せん</small><strong>しゅっぱつ！</strong></span>
+            <span class="button-arrow" aria-hidden="true">›</span>
+          </button>
+        </section>
+
+        <section class="screen play-screen" id="playScreen" aria-live="polite">
+          <div class="station-sign">
+            <span class="station-sign__dot" aria-hidden="true"></span>
+            <span id="stationName">1ばんめの えき</span>
+            <span class="station-sign__rail" aria-hidden="true"></span>
+          </div>
+
+          <div class="question-card">
+            <div class="question-illustration" id="wordPicture" aria-hidden="true"></div>
+            <p class="question-label" id="questionLabel">おとを きいてね</p>
+            <button class="big-speaker" id="replayButton" type="button" aria-label="もういちどきく">
+              <span aria-hidden="true">🔊</span>
+            </button>
+            <h2 id="questionText">「あ」は どれかな？</h2>
+          </div>
+
+          <div class="answer-grid" id="answerGrid"></div>
+          <p class="gentle-hint" id="gentleHint">おおきな もじを タッチしてね</p>
+        </section>
+
+        <section class="screen trace-screen" id="traceScreen" aria-live="polite">
+          <div class="station-sign">
+            <span class="station-sign__dot" aria-hidden="true"></span>
+            <span>さいごの えき</span>
+            <span class="station-sign__rail" aria-hidden="true"></span>
+          </div>
+          <div class="trace-heading">
+            <span class="section-kicker">ゆびを すべらせて</span>
+            <h2><span id="traceKana">お</span> の せんろを かこう！</h2>
+          </div>
+          <div class="trace-board">
+            <canvas id="traceCanvas" width="600" height="600" aria-label="ひらがなをゆびでなぞるところ"></canvas>
+            <span class="trace-train" id="traceTrain" aria-hidden="true">🚅</span>
+            <button class="clear-button" id="clearTrace" type="button">↻ もういちど</button>
+          </div>
+          <p class="trace-cheer" id="traceCheer">せんろの うえを なぞってね</p>
+          <button class="primary-button trace-next" id="traceNext" type="button" disabled>
+            <span class="button-icon" aria-hidden="true">⭐</span>
+            <strong>できた！</strong>
+            <span class="button-arrow" aria-hidden="true">›</span>
+          </button>
+        </section>
+
+        <section class="screen complete-screen" id="completeScreen" aria-live="polite">
+          <div class="confetti" id="confetti" aria-hidden="true"></div>
+          <span class="complete-badge">ぜんぶ できた！</span>
+          <h2>やったね！<br /><span>しゅうてん</span> とうちゃく！</h2>
+          <div class="complete-world">
+            <div class="complete-sun" aria-hidden="true">★</div>
+            <img id="completeTrain" src="./assets/trains/hayabusa.webp" alt="" />
+            <div class="complete-track" aria-hidden="true"></div>
+          </div>
+          <div class="earned-card">
+            <span class="earned-card__star" aria-hidden="true">⭐</span>
+            <span><small>もらったよ</small><b>おほしさま 5こ</b></span>
+          </div>
+          <button class="primary-button" id="againButton" type="button">
+            <span class="button-icon" aria-hidden="true">🚅</span>
+            <strong>もういっかい！</strong>
+            <span class="button-arrow" aria-hidden="true">›</span>
+          </button>
+          <button class="text-button" id="backHomeButton" type="button">でんしゃを えらびなおす</button>
+        </section>
+      </main>
+
+      <div class="success-pop" id="successPop" role="status" aria-live="assertive">
+        <span>★</span><b>せいかい！</b><small>つぎの えきへ しゅっぱつ！</small>
+      </div>
+    </div>
+
+    <dialog class="parent-dialog" id="parentDialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <div><span class="section-kicker">おうちのかたへ</span><h2>あそびのきろく</h2></div>
+          <button class="round-button" value="close" aria-label="とじる">×</button>
+        </div>
+        <div class="stats-grid">
+          <div><span>⭐</span><b id="starsStat">0</b><small>おほしさま</small></div>
+          <div><span>🚉</span><b id="journeysStat">0</b><small>とうちゃく</small></div>
+          <div><span>あ</span><b id="lettersStat">0</b><small>であったもじ</small></div>
+        </div>
+        <section class="learned-letters">
+          <h3>であった ひらがな</h3>
+          <div id="learnedLetters"></div>
+        </section>
+        <div class="parent-note">
+          <span aria-hidden="true">🌱</span>
+          <p><b>ゆっくりで だいじょうぶ。</b><br />1かい 1〜3ぷんを めやすに、いっしょに声に出して楽しんでください。</p>
+        </div>
+        <label class="setting-row">
+          <span><b>音声と効果音</b><small>読み上げと発車音</small></span>
+          <input id="soundToggle" type="checkbox" checked />
+        </label>
+        <button class="dialog-close" value="close">画面にもどる</button>
+      </form>
+    </dialog>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

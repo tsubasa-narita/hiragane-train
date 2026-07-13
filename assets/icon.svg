@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ひらがなでんしゃ">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7dd5f4"/><stop offset="1" stop-color="#dff7ff"/></linearGradient>
+    <linearGradient id="train" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5cd0d0"/><stop offset="1" stop-color="#1596a6"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#sky)"/>
+  <circle cx="407" cy="94" r="51" fill="#ffe362"/>
+  <path d="M75 355h366" stroke="#435d6d" stroke-width="28" stroke-linecap="round"/>
+  <path d="M87 391h342" stroke="#997154" stroke-width="17" stroke-dasharray="25 20"/>
+  <path d="M78 307c15-82 71-139 193-151l83-4c31-1 60 15 77 41l28 44c12 19 18 40 18 62v22H78z" fill="url(#train)" stroke="#fff" stroke-width="11"/>
+  <path d="M83 289h385v46H83z" fill="#fff" opacity=".95"/>
+  <path d="M360 172c35 8 61 33 78 70h-105c-12 0-20-12-15-23l14-35c5-12 15-16 28-12z" fill="#173a51"/>
+  <circle cx="141" cy="337" r="37" fill="#334b59" stroke="#fff" stroke-width="10"/><circle cx="391" cy="337" r="37" fill="#334b59" stroke="#fff" stroke-width="10"/>
+  <rect x="78" y="55" width="146" height="146" rx="43" fill="#ffd643" stroke="#fff" stroke-width="11" transform="rotate(-5 151 128)"/>
+  <text x="151" y="158" text-anchor="middle" font-size="102" font-weight="900" font-family="sans-serif" fill="#164f77">あ</text>
+</svg>

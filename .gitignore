@@ -1,0 +1,4 @@
+assets/trains/source/
+assets/trains/*.png
+node_modules/
+.DS_Store

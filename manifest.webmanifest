@@ -1,0 +1,20 @@
+{
+  "name": "ひらがなでんしゃ",
+  "short_name": "ひらがなでんしゃ",
+  "description": "でんしゃといっしょに、ひらがなをたのしくおぼえよう",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#bcecff",
+  "theme_color": "#45bfe8",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
