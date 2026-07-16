@@ -1,7 +1,7 @@
 # ビジュアル資産台帳
 
-更新日: 2026-07-13
-対象: Wave 1 / Agent C（背景、追加車両、スタンプ、切符）
+更新日: 2026-07-14
+対象: 背景、追加車両、スタンプ、切符、日替わり秘密電車
 
 ## 制作・検証方針
 
@@ -188,6 +188,31 @@ Avoid: photorealism, extra cars detached from the train, cropped nose or tail, e
 
 SVG制作仕様: `viewBox`内で完結する単一テーマ図案、太い輪郭、高コントラスト、透明外周、外部依存なし、文字・ロゴ・透かしなし、幼児向けの丸い形。切符は左右の半円切欠きとミシン目を共通形状とし、路線テーマ別の配色・図案を適用する。報酬の色ID（blue / orange / green / pink）は、同色のseaside / sunset / mountain / snowへ決定論的に割り当てる。
 
+## v2.1 日替わり秘密電車
+
+built-in imagegenで4枚を個別生成し、1280×720px・WebP quality 88へ変換した。アプリ内で4分割表示するため、主役を中央寄りに配置し、文字・数字・ロゴ・透かしを禁止した。最終ファイルは目視と390×844px／320×568pxの実画面表示で確認済み。
+
+| ID | 最終ファイル | 最終寸法 | 最終容量 |
+|---|---|---:|---:|
+| moonlight-coast | `assets/daily/moonlight-coast.webp` | 1280×720 | 95,262 bytes |
+| firefly-forest | `assets/daily/firefly-forest.webp` | 1280×720 | 140,070 bytes |
+| aurora-snow | `assets/daily/aurora-snow.webp` | 1280×720 | 103,330 bytes |
+| starlight-station | `assets/daily/starlight-station.webp` | 1280×720 | 121,242 bytes |
+
+共通最終プロンプト仕様:
+
+```text
+Use case: illustration-story
+Asset type: daily mystery reward card for a Japanese preschool hiragana learning mobile app
+Primary request: one original non-branded children's train in a magical bedtime railway scene
+Style/medium: premium polished 3D children's picture-book illustration, soft rounded forms, realistic toy-like materials
+Composition/framing: 16:9 landscape, train centered with generous padding on all sides, strong four-tile puzzle composition, no important detail at the extreme edges
+Lighting/mood: reassuring magical bedtime glow, peaceful and exciting
+Constraints: no text, no letters, no numbers, no logos, no trademarked train design, no watermark, suitable for a three-year-old, clean uncluttered scene
+```
+
+各画像の主題は、月夜の海辺を走るミントグリーン列車、ほたるの森を走るコーラルレッド列車、オーロラの雪駅に着く黄色い検測列車、星見駅に着く白と空色の夜行列車。背景・配色・光源は各主題に合わせて個別指定した。
+
 ## ランタイム参照
 
 `src/data/visual-assets.js` が以下を公開する。
@@ -196,5 +221,6 @@ SVG制作仕様: `viewBox`内で完結する単一テーマ図案、太い輪郭
 - `TRAIN_VISUAL_ASSETS`, `TRAIN_VISUAL_BY_ID`, `getTrainVisual()`
 - `STAMP_ASSETS`, `STAMP_BY_THEME`, `getStampAsset()`
 - `TICKET_ASSETS`, `TICKET_BY_THEME`, `TICKET_COLOR_FALLBACKS`, `getTicketAsset()`
+- `DAILY_SURPRISES`, `DAILY_SURPRISE_BY_ID`, `getDailySurprise()`（`src/data/daily-surprises.js`）
 
 パスはGitHub Pagesのサブパスで扱えるよう、先頭スラッシュなしのプロジェクト相対形式に統一した。

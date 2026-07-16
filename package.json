@@ -1,6 +1,6 @@
 {
   "name": "hiragana-train",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "private": true,
   "description": "3歳から楽しめる、71文字・12路線のひらがな学習PWA",

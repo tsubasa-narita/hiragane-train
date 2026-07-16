@@ -2,8 +2,9 @@ import { KANA_BY_ID } from "../data/kana.js";
 import { getRoute } from "../data/routes.js";
 import { getSceneAsset, getTrainVisual } from "../data/visual-assets.js";
 import { MODE_INFO, escapeHtml, topbar } from "./components.js";
+import { dailyGameProgress } from "./daily.js";
 
-export function gameView({ session, profile, question, feedback, hintCount = 0 }) {
+export function gameView({ session, profile, question, feedback, hintCount = 0, dailyJourney = null }) {
   const route = getRoute(session.routeId);
   const scene = getSceneAsset(route.theme);
   const train = getTrainVisual(profile.selectedTrain);
@@ -13,6 +14,7 @@ export function gameView({ session, profile, question, feedback, hintCount = 0 }
     <section class="game-stage"><div class="game-scene"></div><div class="game-rail"></div><img class="game-train" src="${train.src}" alt="">
       <span class="station-pill">${session.currentIndex + 1}ばんめの えき</span>
     </section>
+    ${dailyGameProgress(dailyJourney, session.currentIndex + (feedback?.type === "correct" ? 1 : 0))}
     <section class="question-card ${feedback ? `has-feedback feedback-${feedback.type}` : ""}" data-mode="${question.mode}">
       <div class="mode-label"><span>${mode[1]}</span><b>${mode[0]}</b></div>
       <h1>${escapeHtml(question.prompt)}</h1>

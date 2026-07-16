@@ -1,16 +1,17 @@
-const VERSION = "v2.0.0";
+const VERSION = "v2.1.0";
 const LEGACY_CACHE = "hiragana-train-v1";
 const CORE_CACHE = `hiragana-train-core-${VERSION}`;
 const MEDIA_CACHE = `hiragana-train-media-${VERSION}`;
 const CORE = [
   "./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./assets/icon.svg", "./assets/icon-192.png", "./assets/icon-512.png",
-  "./src/app.js", "./src/data/kana.js", "./src/data/routes.js", "./src/data/visual-assets.js", "./src/data/audio-manifest.js", "./src/data/trace-guides.js",
-  "./src/core/mastery.js", "./src/core/scheduler.js", "./src/core/questions.js", "./src/core/storage.js", "./src/core/rewards.js", "./src/core/session.js", "./src/core/tracing.js", "./src/core/audio.js", "./src/core/haptics.js",
-  "./src/ui/components.js", "./src/ui/router.js", "./src/ui/home.js", "./src/ui/game.js", "./src/ui/trace-view.js", "./src/ui/collection.js", "./src/ui/rewards-view.js", "./src/ui/parent.js"
+  "./src/app.js", "./src/data/kana.js", "./src/data/routes.js", "./src/data/visual-assets.js", "./src/data/daily-surprises.js", "./src/data/audio-manifest.js", "./src/data/trace-guides.js",
+  "./src/core/mastery.js", "./src/core/scheduler.js", "./src/core/questions.js", "./src/core/storage.js", "./src/core/daily.js", "./src/core/rewards.js", "./src/core/session.js", "./src/core/tracing.js", "./src/core/audio.js", "./src/core/haptics.js",
+  "./src/ui/components.js", "./src/ui/router.js", "./src/ui/home.js", "./src/ui/daily.js", "./src/ui/game.js", "./src/ui/trace-view.js", "./src/ui/collection.js", "./src/ui/rewards-view.js", "./src/ui/parent.js"
 ];
 const MEDIA = [
   "./assets/trains/hayabusa.webp", "./assets/trains/komachi.webp", "./assets/trains/doctor-yellow-v2.webp", "./assets/trains/n700s.webp", "./assets/trains/kagayaki.webp",
   "./assets/scenes/seaside-bridge.webp", "./assets/scenes/mountain-tunnel.webp", "./assets/scenes/countryside-station.webp", "./assets/scenes/city-viaduct.webp", "./assets/scenes/snow-country.webp", "./assets/scenes/sunset-stars.webp",
+  "./assets/daily/moonlight-coast.webp", "./assets/daily/firefly-forest.webp", "./assets/daily/aurora-snow.webp", "./assets/daily/starlight-station.webp",
   "./assets/stamps/seaside.svg", "./assets/stamps/mountain.svg", "./assets/stamps/country.svg", "./assets/stamps/city.svg", "./assets/stamps/snow.svg", "./assets/stamps/sunset.svg",
   "./assets/tickets/seaside.svg", "./assets/tickets/mountain.svg", "./assets/tickets/country.svg", "./assets/tickets/city.svg", "./assets/tickets/snow.svg", "./assets/tickets/sunset.svg",
   "./assets/audio/prompts/choose.wav", "./assets/audio/prompts/choose-again.wav", "./assets/audio/prompts/word-initial.wav", "./assets/audio/prompts/ticket.wav", "./assets/audio/prompts/carriage.wav", "./assets/audio/prompts/platform.wav", "./assets/audio/prompts/trace.wav", "./assets/audio/prompts/correct.wav", "./assets/audio/prompts/great.wav", "./assets/audio/prompts/almost.wav", "./assets/audio/prompts/departure.wav", "./assets/audio/prompts/arrival.wav",

@@ -3,12 +3,13 @@ import { evaluateTrace } from "../core/tracing.js";
 import { getRoute } from "../data/routes.js";
 import { getSceneAsset, getTrainVisual } from "../data/visual-assets.js";
 import { escapeHtml, topbar } from "./components.js";
+import { dailyGameProgress } from "./daily.js";
 
-export function traceView({ session, profile, question, feedback, attempt = 0 }) {
+export function traceView({ session, profile, question, feedback, attempt = 0, dailyJourney = null }) {
   const scene = getSceneAsset(getRoute(session.routeId).theme);
   const train = getTrainVisual(profile.selectedTrain);
   return `${topbar({ back: true, progress: { current: session.currentIndex, total: session.questions.length }, online: navigator.onLine })}
-  <main class="game-screen trace-screen" style="--scene:url('${scene.src}')"><section class="game-stage mini"><div class="game-scene"></div><div class="game-rail"></div><img class="game-train" src="${train.src}" alt=""></section>
+  <main class="game-screen trace-screen" style="--scene:url('${scene.src}')"><section class="game-stage mini"><div class="game-scene"></div><div class="game-rail"></div><img class="game-train" src="${train.src}" alt=""></section>${dailyGameProgress(dailyJourney, session.currentIndex + (feedback?.type === "correct" ? 1 : 0))}
     <section class="question-card trace-card ${feedback?`feedback-${feedback.type}`:""}"><div class="mode-label"><span>✏️</span><b>せんろ なぞり</b></div><h1>${escapeHtml(question.prompt)}</h1><button class="listen-button idle-target" data-action="replay-audio"><span>▶</span><b>もういちど きく</b></button>
       <div class="trace-wrap"><canvas id="traceCanvas" aria-label="${escapeHtml(question.glyph)}をなぞるところ"></canvas><span class="trace-loco" aria-hidden="true">🚅</span><div class="trace-misses"></div></div>
       <div class="trace-actions"><button class="secondary-button" data-action="clear-trace">↻ もういちど</button><button class="primary-button" data-action="check-trace">できた！ ⭐</button></div>

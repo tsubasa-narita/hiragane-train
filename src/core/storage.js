@@ -3,13 +3,14 @@ import { ROUTES } from "../data/routes.js";
 import { createMastery } from "./mastery.js";
 import { BACKGROUND_UNLOCKS, TRAIN_UNLOCKS, createDefaultCollections, evaluateCollectionUnlocks } from "./rewards.js";
 import { validateSession } from "./session.js";
+import { normalizeDailyJourney, validateDailyJourney } from "./daily.js";
 
 export const DB_NAME = "hiragana-train-v2";
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 export const BACKUP_SCHEMA = "hiragana-train-backup";
 export const BACKUP_VERSION = 2;
 export const LEGACY_STORAGE_KEY = "hiragana-train-progress-v1";
-export const STORE_NAMES = Object.freeze(["profile", "mastery", "sessions", "collections"]);
+export const STORE_NAMES = Object.freeze(["profile", "mastery", "sessions", "collections", "daily"]);
 
 export function createDefaultProfile(now = new Date().toISOString()) {
   return {
@@ -29,6 +30,7 @@ export function createDefaultProfile(now = new Date().toISOString()) {
       shortRewards: false,
       choiceCount: "auto",
       unlockAllRoutes: false,
+      dailyAdventure: true,
     },
     migration: { v1Completed: false, completedAt: null },
     createdAt: now,
@@ -77,6 +79,7 @@ export class StorageRepository {
     }
     await this.migrateV1();
     await this.pruneSessions();
+    await this.pruneDailyJourneys();
     return this;
   }
 
@@ -165,6 +168,35 @@ export class StorageRepository {
       bucket.durationMs += Number.isFinite(endAt - start) ? Math.max(0, endAt - start) : 0;
     }
     return output;
+  }
+
+  async getDailyJourney(dateKey) {
+    const value = await this._read("daily", `daily-${dateKey}`, null);
+    return value ? normalizeDailyJourney(value) : null;
+  }
+
+  async getDailyJourneys(options = {}) {
+    const limit = Math.min(400, Math.max(1, Math.floor(Number(options.limit) || 90)));
+    return (await this._all("daily"))
+      .map((item) => normalizeDailyJourney(item))
+      .sort((a, b) => b.dateKey.localeCompare(a.dateKey))
+      .slice(0, limit);
+  }
+
+  async saveDailyJourney(journey) {
+    const value = normalizeDailyJourney(journey);
+    const errors = validateDailyJourney(value);
+    if (errors.length) throw new TypeError(errors.join("、"));
+    await this._write("daily", value);
+    return value;
+  }
+
+  async pruneDailyJourneys(days = 400) {
+    const cutoff = new Date(this.now() - days * 86_400_000);
+    const cutoffKey = localDateKey(cutoff);
+    for (const journey of await this._all("daily")) {
+      if (typeof journey?.dateKey !== "string" || journey.dateKey < cutoffKey) await this._delete("daily", journey.id);
+    }
   }
 
   async deleteSession(id) {
@@ -495,6 +527,7 @@ function normalizeProfile(value) {
       shortRewards: sourceSettings.shortRewards === true,
       choiceCount: [2, 3, "auto"].includes(sourceSettings.choiceCount) ? sourceSettings.choiceCount : "auto",
       unlockAllRoutes: sourceSettings.unlockAllRoutes === true,
+      dailyAdventure: sourceSettings.dailyAdventure !== false,
     },
     migration: {
       v1Completed: value?.migration?.v1Completed === true,
@@ -579,9 +612,12 @@ function isValidProfileShape(value) {
     || !trainIds.has(value.selectedTrain) || !backgroundIds.has(value.selectedBackground)
     || !validDate(value.createdAt) || !validDate(value.updatedAt)) return false;
   const settings = value.settings;
-  if (!isPlainObject(settings) || !hasExactKeys(settings, ["sessionLength", "enabledRoutes", "enabledModes", "voice", "soundEffects", "vibration", "motion", "shortRewards", "choiceCount", "unlockAllRoutes"])
+  const legacySettingKeys = ["sessionLength", "enabledRoutes", "enabledModes", "voice", "soundEffects", "vibration", "motion", "shortRewards", "choiceCount", "unlockAllRoutes"];
+  const settingKeysValid = hasExactKeys(settings, legacySettingKeys) || hasExactKeys(settings, [...legacySettingKeys, "dailyAdventure"]);
+  if (!isPlainObject(settings) || !settingKeysValid
     || ![4, 6, 8].includes(settings.sessionLength) || ![2, 3, "auto"].includes(settings.choiceCount)
     || !["voice", "soundEffects", "vibration", "motion", "shortRewards", "unlockAllRoutes"].every((key) => typeof settings[key] === "boolean")
+    || (settings.dailyAdventure !== undefined && typeof settings.dailyAdventure !== "boolean")
     || !isExactBooleanMap(settings.enabledRoutes, ROUTES.map(({ id }) => id))
     || !isExactBooleanMap(settings.enabledModes, QUESTION_MODES)) return false;
   const migration = value.migration;

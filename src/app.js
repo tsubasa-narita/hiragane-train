@@ -1,9 +1,10 @@
 import { createStorage } from "./core/storage.js";
-import { createSession, getCurrentQuestion, submitAnswer, advanceSession, persistSession, resumeSession, summarizeSession } from "./core/session.js";
+import { createSession, getCurrentQuestion, submitAnswer, advanceSession, abandonSession, persistSession, resumeSession, summarizeSession } from "./core/session.js";
 import { applySessionRewards, evaluateCollectionUnlocks, isRouteUnlocked } from "./core/rewards.js";
 import { recommendRoute } from "./core/scheduler.js";
 import { createAudioController } from "./core/audio.js";
 import { createHaptics } from "./core/haptics.js";
+import { beginDailyJourney, completeDailyJourney, createDailyJourney, localDateKey, resetDailyJourney, revealDailyPiece } from "./core/daily.js";
 import { KANA_BY_ID, QUESTION_MODES } from "./data/kana.js";
 import { ROUTES, getRoute } from "./data/routes.js";
 import { getSceneAsset, getTrainVisual } from "./data/visual-assets.js";
@@ -14,6 +15,7 @@ import { traceView, TraceCanvasController } from "./ui/trace-view.js";
 import { collectionView } from "./ui/collection.js";
 import { parentGateView, parentView } from "./ui/parent.js";
 import { rewardsView } from "./ui/rewards-view.js";
+import { dailyRewardView } from "./ui/daily.js";
 import { downloadText, toast } from "./ui/components.js";
 
 export function canAdvanceCurrent(session, feedback) {
@@ -41,29 +43,33 @@ export async function runExclusive(target, key, operation) {
 
 export async function startApp() {
   const app = document.querySelector("#app"), announcer = document.querySelector("#announcer");
-  const state = { profile:null,mastery:new Map(),collections:null,session:null,reward:null,feedback:null,hints:0,collectionTab:"trains",parentTab:"dashboard",selectedKana:null,challenge:null,trace:null,carriages:[],daily:[],totalDuration:0,warning:null,deferredInstall:null,answerBusy:false,advanceBusy:false };
+  const state = { profile:null,mastery:new Map(),collections:null,session:null,reward:null,feedback:null,hints:0,collectionTab:"trains",parentTab:"dashboard",selectedKana:null,challenge:null,trace:null,carriages:[],daily:[],dailyJourney:null,dailyHistory:[],dailyMode:false,totalDuration:0,warning:null,deferredInstall:null,answerBusy:false,advanceBusy:false };
   const storage = await createStorage({ onWarning:(warning)=>{ state.warning=warning.message; } });
-  const loaded=await Promise.all([storage.getProfile(),storage.getAllMastery({includeNew:true}),storage.getCollections(),storage.getDailyUsage(7),storage.getDailyUsage(90)]);[state.profile,state.mastery,state.collections,state.daily]=loaded.slice(0,4);state.totalDuration=loaded[4].reduce((sum,item)=>sum+item.durationMs,0);
+  const loaded=await Promise.all([storage.getProfile(),storage.getAllMastery({includeNew:true}),storage.getCollections(),storage.getDailyUsage(7),storage.getDailyUsage(90),storage.getDailyJourneys({limit:90})]);[state.profile,state.mastery,state.collections,state.daily]=loaded.slice(0,4);state.totalDuration=loaded[4].reduce((sum,item)=>sum+item.durationMs,0);state.dailyHistory=loaded[5];
+  const todayKey=localDateKey();state.dailyJourney=state.dailyHistory.find((item)=>item.dateKey===todayKey)??createDailyJourney({dateKey:todayKey,history:state.dailyHistory});if(!state.dailyHistory.some((item)=>item.id===state.dailyJourney.id)){state.dailyJourney=await storage.saveDailyJourney(state.dailyJourney);state.dailyHistory.unshift(state.dailyJourney)}
   const unlocked=evaluateCollectionUnlocks(state.profile,state.collections); state.collections=unlocked.collections; await storage.saveCollections(state.collections);
-  const resumed=await resumeSession(storage); if(resumed.resumable) state.session=resumed.session;
+  const resumed=await resumeSession(storage); if(resumed.resumable){state.session=resumed.session;state.dailyMode=state.dailyJourney.sessionId===state.session.id&&state.dailyJourney.status==="in-progress"}else if(state.dailyJourney.status==="in-progress"){state.dailyJourney=await storage.saveDailyJourney(resetDailyJourney(state.dailyJourney));updateDailyHistory()}
   const audio=createAudioController({initialSettings:{speechEnabled:state.profile.settings.voice,effectsEnabled:state.profile.settings.soundEffects}});
   const haptics=createHaptics({enabled:state.profile.settings.vibration}); audio.preload();
-  let idleTimer=null, feedbackTimer=null;
+  let idleTimer=null, feedbackTimer=null, lastRenderedRoute=null;
   const router=createRouter(render);
 
   function render(route=router.current()) {
+    const routeChanged=route!==lastRenderedRoute;
     clearTimeout(idleTimer); state.trace?.destroy(); state.trace=null;
     document.documentElement.classList.toggle("reduce-motion",!state.profile.settings.motion);
     if(route==="game"&&state.session?.status==="in-progress") {
-      const q=getCurrentQuestion(state.session); app.innerHTML=q.mode==="trace"?traceView({session:state.session,profile:state.profile,question:q,feedback:state.feedback,attempt:questionAttemptCount()}):gameView({session:state.session,profile:state.profile,question:q,feedback:state.feedback,hintCount:state.hints});
+      const q=getCurrentQuestion(state.session),dailyJourney=state.dailyMode?state.dailyJourney:null; app.innerHTML=q.mode==="trace"?traceView({session:state.session,profile:state.profile,question:q,feedback:state.feedback,attempt:questionAttemptCount(),dailyJourney}):gameView({session:state.session,profile:state.profile,question:q,feedback:state.feedback,hintCount:state.hints,dailyJourney});
       if(q.mode==="trace") state.trace=new TraceCanvasController(app.querySelector("#traceCanvas"),q.glyph); else if(q.mode==="carriage-order") applyCarriageState(app,q,state.carriages);
       scheduleIdleHint();
     } else if(route==="collection") app.innerHTML=collectionView({...state,tab:state.collectionTab});
     else if(route==="parent-gate") app.innerHTML=parentGateView(state.challenge??makeChallenge());
     else if(route==="parent") app.innerHTML=parentView({...state,storageKind:storage.kind,tab:state.parentTab});
+    else if(route==="reward"&&state.dailyMode&&state.dailyJourney?.status==="completed") app.innerHTML=dailyRewardView({...state,reward:state.reward??{earnedStars:0}});
     else if(route==="reward"&&state.reward&&state.session) app.innerHTML=rewardsView(state);
-    else app.innerHTML=homeView({...state,recommendation:recommendRoute({mastery:state.mastery,routeIds:enabledRouteIds().filter(id=>isRouteUnlocked(id,state.mastery,state.profile.settings))}),activeSession:state.session?.status==="in-progress"?state.session:null});
+    else app.innerHTML=homeView({...state,recommendation:recommendRoute({mastery:state.mastery,routeIds:enabledRouteIds().filter(id=>isRouteUnlocked(id,state.mastery,state.profile.settings))}),activeSession:state.session?.status==="in-progress"&&!state.dailyMode?state.session:null});
     app.removeAttribute("aria-busy");
+    if(routeChanged){window.scrollTo(0,0);lastRenderedRoute=route}
     app.querySelector("main")?.focus?.({preventScroll:true});
   }
 
@@ -73,10 +79,27 @@ export async function startApp() {
   function announce(text){announcer.textContent="";requestAnimationFrame(()=>announcer.textContent=text)}
   function currentKana(){return KANA_BY_ID.get(getCurrentQuestion(state.session)?.kanaId)}
   function questionAttemptCount(){const id=getCurrentQuestion(state.session)?.id;return state.session?.attempts.filter(a=>a.questionId===id).length??0}
+  function updateDailyHistory(){state.dailyHistory=[state.dailyJourney,...state.dailyHistory.filter((item)=>item.id!==state.dailyJourney.id)].sort((a,b)=>b.dateKey.localeCompare(a.dateKey))}
+  async function abandonCurrentSession(){if(state.session?.status!=="in-progress")return;state.session=abandonSession(state.session);await storage.saveSession(state.session)}
+
+  async function startDaily() {
+    unlockAudioNonBlocking(audio);
+    if(state.dailyJourney.status==="completed"){state.dailyMode=true;router.navigate("reward");return}
+    if(state.dailyJourney.status==="in-progress"&&state.dailyJourney.sessionId){const saved=await storage.getSession(state.dailyJourney.sessionId);if(saved?.status==="in-progress"){state.session=saved;state.dailyMode=true;state.feedback=null;router.navigate("game");playQuestionAudio();return}}
+    await abandonCurrentSession();
+    const routeIds=enabledRouteIds().filter(id=>isRouteUnlocked(id,state.mastery,state.profile.settings));
+    const routeId=recommendRoute({mastery:state.mastery,routeIds})?.routeId??routeIds[0];
+    if(!routeId){toast(app,"あそべる ろせんを おうちのかたに えらんでもらってね");return}
+    clearTimeout(feedbackTimer);state.answerBusy=false;state.advanceBusy=false;
+    state.session=createSession({routeId,count:4,modes:enabledModes(),mastery:state.mastery,choiceCount:state.profile.settings.choiceCount});
+    state.dailyJourney=beginDailyJourney(resetDailyJourney(state.dailyJourney),state.session.id);state.dailyMode=true;state.feedback=null;state.hints=0;state.carriages=[];updateDailyHistory();
+    await Promise.all([persistSession(storage,state.session),storage.saveDailyJourney(state.dailyJourney)]);router.navigate("game");audio.playEffect("door");setTimeout(()=>audio.playEffect("departure"),220);haptics.trigger("departure");setTimeout(playQuestionAudio,650);
+  }
 
   async function startRoute(routeId) {
     const route=getRoute(routeId); if(!route||state.profile.settings.enabledRoutes[routeId]===false){toast(app,"この路線は設定でお休み中です");return}if(!isRouteUnlocked(routeId,state.mastery,state.profile.settings)){toast(app,"まえの ろせんで『もうすこし』の もじを ふやすと ひらくよ","info",3200);return}
-    unlockAudioNonBlocking(audio);
+    unlockAudioNonBlocking(audio);await abandonCurrentSession();
+    if(state.dailyMode&&state.dailyJourney.status!=="completed"){state.dailyJourney=await storage.saveDailyJourney(resetDailyJourney(state.dailyJourney));updateDailyHistory()}state.dailyMode=false;
     clearTimeout(feedbackTimer);state.answerBusy=false;state.advanceBusy=false;
     state.session=createSession({routeId,count:state.profile.settings.sessionLength,modes:enabledModes(),mastery:state.mastery,choiceCount:state.profile.settings.choiceCount});
     state.feedback=null;state.hints=0;state.carriages=[];await persistSession(storage,state.session);router.navigate("game");audio.playEffect("door");setTimeout(()=>audio.playEffect("departure"),220);haptics.trigger("departure");setTimeout(playQuestionAudio,650);
@@ -90,7 +113,7 @@ export async function startApp() {
       const usedHints=Math.max(state.hints,Number(evaluation.hintCount)||0,evaluation.hinted?1:0);const result=submitAnswer(state.session,response,record,{...evaluation,hinted:usedHints>0,hintCount:usedHints});
       state.session=result.session;state.mastery.set(question.kanaId,result.mastery);await Promise.all([storage.saveMastery(result.mastery),storage.saveSession(state.session)]);
       if(!result.correct){state.feedback={type:"retry",message:"だいじょうぶ。もういちど やってみよう！"};state.hints+=1;audio.playPrompt("choose-again",{ttsText:`おしい！ ${currentKana().kana}を さがしてね`});announce(state.feedback.message);render("game");return}
-      state.feedback={type:"correct",message:"できたね！ つぎの えきへ しゅっぱつ！"};audio.playEffect("correct");haptics.trigger("correct");announce(`${currentKana().kana}、せいかい！`);
+      state.feedback={type:"correct",message:state.dailyMode?"できたね！ ひみつが ひとつ みえたよ！":"できたね！ つぎの えきへ しゅっぱつ！"};audio.playEffect("correct");haptics.trigger("correct");announce(`${currentKana().kana}、せいかい！`);
       render("game");clearTimeout(feedbackTimer);feedbackTimer=setTimeout(completeAnswer,state.profile.settings.motion?900:120);
       return true;
     });
@@ -101,6 +124,7 @@ export async function startApp() {
     return runExclusive(state,"advanceBusy",async()=>{
       if(!canAdvanceCurrent(state.session,state.feedback))return false;clearTimeout(feedbackTimer);
       state.session=advanceSession(state.session);state.feedback=null;state.hints=0;state.carriages=[];await storage.saveSession(state.session);
+      if(state.dailyMode){state.dailyJourney=state.session.status==="completed"?completeDailyJourney(state.dailyJourney):revealDailyPiece(state.dailyJourney,state.session.currentIndex);state.dailyJourney=await storage.saveDailyJourney(state.dailyJourney);updateDailyHistory()}
       if(state.session.status==="completed"){
         const reward=applySessionRewards(state.profile,state.collections,summarizeSession(state.session));state.profile=reward.profile;state.collections=reward.collections;state.reward=reward;await Promise.all([storage.saveProfile(state.profile),storage.saveCollections(state.collections)]);audio.playEffect("arrival");haptics.trigger("arrival");router.navigate("reward");
       }else{audio.playEffect("running");render("game");playQuestionAudio()}
@@ -118,7 +142,8 @@ export async function startApp() {
     const button=event.target.closest("[data-action]"); if(!button)return;const action=button.dataset.action;
     if(["answer","add-carriage","check-trace","assisted-trace"].includes(action)){unlockAudioNonBlocking(audio);haptics.trigger("tap")}
     if(action==="setting"){await handleSetting(button);return} if(action==="home"){router.navigate("home");return} if(action==="back"){clearTimeout(feedbackTimer);if(canAdvanceCurrent(state.session,state.feedback))await completeAnswer();router.navigate("home");return}
-    if(action==="start-route"){await startRoute(button.dataset.route);return} if(action==="resume"){router.navigate("game");playQuestionAudio();return}
+    if(action==="start-daily"){await startDaily();return} if(action==="show-daily-reward"){state.dailyMode=true;const saved=state.dailyJourney.sessionId?await storage.getSession(state.dailyJourney.sessionId):null;if(saved?.status==="completed"){state.session=saved;const summary=summarizeSession(saved);state.reward={earnedStars:summary.correct+(summary.total>0&&summary.correct===summary.total?2:1),unlocked:[]}}router.navigate("reward");return}
+    if(action==="start-route"){await startRoute(button.dataset.route);return} if(action==="resume"){state.dailyMode=state.dailyJourney.sessionId===state.session?.id;router.navigate("game");playQuestionAudio();return}
     if(action==="locked-route"){toast(app,"まえの ろせんで『もうすこし』の もじを ふやすと ひらくよ","info",3200);return}
     if(action==="replay-audio"){unlockAudioNonBlocking(audio);playQuestionAudio();return} if(action==="answer"){await answer(button.dataset.answer);return}
     if(action==="add-carriage"){const q=getCurrentQuestion(state.session);if(!state.carriages.includes(button.dataset.token))state.carriages.push(button.dataset.token);applyCarriageState(app,q,state.carriages);if(state.carriages.length===q.answer.length)await answer([...state.carriages]);return}
@@ -134,7 +159,7 @@ export async function startApp() {
     if(action==="parent-tab"){state.parentTab=button.dataset.tab;state.selectedKana=null;render("parent");return} if(action==="kana-detail"){state.selectedKana=button.dataset.kana||null;render("parent");return}
     if(action==="export-data"){downloadText(`hiragana-train-${new Date().toISOString().slice(0,10)}.json`,await storage.exportBackup());toast(app,"バックアップを書き出しました","success");return}
     if(action==="choose-import"){app.querySelector("#importFile")?.click();return} if(action==="install-app"){if(state.deferredInstall){state.deferredInstall.prompt();await state.deferredInstall.userChoice;state.deferredInstall=null}else toast(app,"ブラウザのメニューから『ホーム画面に追加』を選べます","info",4000);return}
-    if(action==="skip-reward-animation"){app.querySelector(".reward-screen")?.classList.add("animations-skipped");button.remove();return}if(action==="begin-reset"){if(confirm("すべての学習記録と設定を消します。続けますか？")&&prompt("確認のため「けす」と入力してください")==="けす"){await storage.reset();location.reload()}return}
+    if(action==="skip-reward-animation"){app.querySelector(".reward-screen,.daily-reward-screen")?.classList.add("animations-skipped");button.remove();return}if(action==="begin-reset"){if(confirm("すべての学習記録と設定を消します。続けますか？")&&prompt("確認のため「けす」と入力してください")==="けす"){await storage.reset();location.reload()}return}
   }
 
   app.addEventListener("click",click);app.addEventListener("change",async(event)=>{if(event.target.dataset.setting)await handleSetting(event.target);if(event.target.id==="importFile"&&event.target.files[0]){try{const text=await event.target.files[0].text(),info=await storage.inspectBackup(text);if(!info.valid)throw new Error(info.errors.join("、"));const s=info.summary;if(confirm(`バックアップ内容：\n文字 ${s.incomingMastery}件（新規 ${s.newMastery}・変更 ${s.changedMastery}）\nセッション ${s.incomingSessions}件（新規 ${s.newSessions}）\n星 ${s.currentStars} → ${s.incomingStars}個\n現在の記録と置き換えますか？`)){const result=await storage.importBackup(text,{mode:"replace"});if(!result.imported)throw new Error(result.errors?.join("、")||"保存できませんでした");location.reload()}}catch(error){toast(app,`読み込めませんでした：${error.message}`,"error",5000)}}});
